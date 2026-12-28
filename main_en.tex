@@ -1,4 +1,4 @@
-\documentclass[10pt,a4paper]{extarticle}
+\documentclass[11pt,a4paper]{extarticle}
 
 % English version — compile with XeLaTeX (Latin Modern, same Latin font as main.tex)
 \usepackage{fontspec}
@@ -88,11 +88,14 @@
     \nointerlineskip\vspace{1.5pt}%
 }
 
-% ---------- 论文条目：标题一行，下一行依次是发表状态、作者身份、导师 ----------
-\newcommand{\metasep}{\hspace{0.5em}{\color{black!35}|}\hspace{0.5em}}
-\newcommand{\paperentry}[2]{%
-    \noindent{\color{uestcblue}\textbf{#1}}\par\vspace{1pt}
-    \noindent #2\par\vspace{1pt}
+% ---------- 经历条目：机构、身份、时间一行 ----------
+\newcommand{\entry}[3]{\noindent\textbf{#1}\hspace{0.9em}#2\hfill #3\par\vspace{2pt}}
+% ---------- 论文条目：编号和标题一行，作者和发表状态一行 ----------
+\newcounter{paper}
+\newcommand{\paperentry}[3]{%
+    \stepcounter{paper}\par\vspace{9pt}
+    {\fontsize{10.2pt}{13.5pt}\selectfont\raggedright\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{[\thepaper]}{\color{uestcblue}\textbf{#1}}\par}\vspace{1pt}
+    \noindent\hspace{1.9em}#2\hfill #3\par\vspace{2pt}
 }
 \newcommand{\paperlink}[2]{{\normalfont\href{#1}{[#2]}}}
 
@@ -130,81 +133,66 @@
 \end{minipage}
 \vspace{2pt}
 
+\noindent I study \textbf{memory}: how models select, compress, and use what matters. Compression is intelligence.\par
+
 \section*{\educationicon\hspace{0.38em}Education}
-\noindent\textbf{University of Electronic Science and Technology of China (UESTC)}\hspace{1em}\hfill\textbf{2024.9 - 2028.6}\par\vspace{3pt}
-\noindent Yingcai Honors College, B.Sc. in Fundamental Science of Mathematics and Physics (Elite Talent Class), AI track\par\vspace{3pt}
-\noindent\textbf{GPA 3.96/4.0 \quad Weighted average 91.55 \quad Rank 2/24 \quad CET-4 581 \quad CET-6 561}\par\vspace{3pt}
-\noindent Core courses: Advanced Calculus, Advanced Algebra and Geometry, University Physics, Probability and Mathematical Statistics, Data Structures, Advanced Programming Language Design, Machine Learning
+\entry{University of Electronic Science and Technology of China (UESTC)}{}{2024.9 - 2028.6}
+\begin{itemize}[leftmargin=1.3em, nosep, itemsep=2pt]
+    \item B.Sc. in Mathematics and Physics (AI), Yingcai Honors College
+    \item GPA 3.96/4.0, weighted average 91.55, rank 2/24
+    \item Core courses: Advanced Calculus, Advanced Algebra, Probability and Statistics, Machine Learning
+\end{itemize}
+\par\vspace{8pt}
 
-\section*{\briefcaseicon\hspace{0.38em}Experience}
-\noindent\textbf{EvoPhys AI}\hspace{1em}AI Intern, building the egocentric world model PhyStory\hfill\textbf{2026.11 - Present}\par\vspace{3pt}
-\noindent\textbf{TabbyML}\hspace{1em}Software Engineer Intern, remote\hfill\textbf{2026.12 - Present}\par\vspace{3pt}
-\noindent\textbf{HMI Lab, Peking University}\hspace{1em}Research Intern with Asst. Prof. Shanghang Zhang\hfill\textbf{2026.4 - Present}\par\vspace{3pt}
-
-\section*{\researchicon\hspace{0.38em}Research}
-\noindent I study \textbf{memory}: how a model selects what matters, compresses it, and puts it to use later. I believe that compression is intelligence.\par\vspace{8pt}
-\projectheading{Multimodal reasoning and post-training\projecttopic{Latent visual memory}}{2026.4 - 2026.10}
-\paperentry{ReMAP: Restoring the Perceptual Cycle with Reasoning-Time Latent Visual Memory \paperlink{https://arxiv.org/abs/2610.05097}{arXiv}}{\textbf{ICLR 2027 Poster}\metasep \textbf{Co-first author}\metasep Advisor: Asst. Prof. Shanghang Zhang, PKU}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item \textbf{Finding: }As MLLMs reason longer, attention to the image fades. Local evidence needs global context, compact latents balance accuracy and cost, and when to look back depends on the reasoning state.
-    \item \textbf{Method: }A question-guided Global memory and a state-driven Local memory enter the reasoning sequence as compact latent tokens. A policy trained with reinforcement learning decides when to call which.
-    \item \textbf{Results: }Beats prior visual-memory methods on all four multi-image benchmarks, by 8.38 points on MuirBench and 14.84 on MIMIC, with 51.0--76.8\% fewer visual tokens.
-\end{itemize}
-\par\vspace{12pt}
-\projectheading{World models\projecttopic{Minute-scale memory and real-time interaction}}{2026.11 - Present}
-\paperentry{PhyStory: Persistent Chronological Memory and Real-Time Egocentric World Modeling \paperlink{https://evophys.com/research/phystory/PhyStory.pdf}{pdf} \paperlink{https://github.com/EvoPhys-AI/PhyStory}{code}}{Technical Report 2026\metasep \textbf{Core contributor}\metasep Data, pre-training, and post-training}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item An open-source 5B egocentric world model driven by head and hand poses. It keeps the full history in context, up to 2,048 past frames or about 17 minutes, and learns how actions change the scene.
-    \item Scores 73.8 on \mbox{LotusTea-Bench}, 19 points above Seedance 2.0. The 3-step distilled model keeps this quality and runs faster than real time at 480p.
-\end{itemize}
-\par\vspace{7pt}
-\paperentry{LotusTea-Bench: Benchmarking Interaction-Induced State Memory in Video World Models \paperlink{https://arxiv.org/abs/2612.28941}{arXiv}}{arXiv 2026\metasep Co-author}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item Tests whether video world models recover the state that hands left behind once the objects leave view, with 1,947 instances in 53 task categories and 15 world model settings.
-\end{itemize}
+\section*{\researchicon\hspace{0.38em}Publications}
+\noindent{\small\color{black!55}* Equal contribution}\par
+\paperentry{ReMAP: Restoring the Perceptual Cycle with Reasoning-Time Latent Visual Memory}{\textbf{Hao Jiang}*, Zhanyu Guo*, Chenwei Wu, et al., Shanghang Zhang}{\textbf{ICLR 2027 Poster} \,\paperlink{https://arxiv.org/abs/2610.05097}{arXiv}}
+\paperentry{PhyStory: Persistent Chronological Memory and Real-Time Egocentric World Modeling}{EvoPhys Team, core contributor}{Technical Report 2026 \,\paperlink{https://evophys.com/research/phystory/PhyStory.pdf}{pdf} \paperlink{https://github.com/EvoPhys-AI/PhyStory}{code}}
+\paperentry{RoboQuiz 1.0: Towards General Physical Agents}{Xiaobao Wei*, Weimin Ouyang*, Bohua Zhang*, \textbf{Hao Jiang}*, et al.}{arXiv 2026 \,\paperlink{https://arxiv.org/abs/2612.25717}{arXiv}}
+\paperentry{LotusTea-Bench: Benchmarking Interaction-Induced State Memory in Video World Models}{Meihao Fan, Yuanlong Larry Di, Hongyang Cheng, et al., \textbf{Hao Jiang}, et al.}{arXiv 2026 \,\paperlink{https://arxiv.org/abs/2612.28941}{arXiv}}
+\paperentry{CKMIL: Cascaded Key-Instance Attention Multiple Instance Learning for Histopathology Whole Slide Image Analysis}{\textbf{Hao Jiang}, Linyi Jiang, Jiayu An, et al., Hao Chen, Liang-Jian Deng}{Preprint \,\paperlink{https://haoceanlab.cn/pdfs/ckmil-aaai-26.pdf}{pdf}}
+\paperentry{Persuasion in Scene: A Multi-Agent Typographic Jailbreak Crew against Large Vision-Language Models}{Linyi Jiang*, \textbf{Hao Jiang}*, Chenxi Li, Yaosong Du, Dake Shen, et al.}{Preprint \,\paperlink{https://haoceanlab.cn/pdfs/persuasion-in-scene-cvpr-2026.pdf}{pdf}}
+\paperentry{Models as Lego Builders: Assembling Malice from Benign Blocks via Semantic Blueprints}{Chenxi Li, Xianggan Liu, Dake Shen, et al., \textbf{Hao Jiang}, et al.}{\textbf{CVPR 2026} \,\paperlink{https://arxiv.org/abs/2603.07590}{arXiv}}
 \newpage
-\projectheading{Physical agents\projecttopic{General benchmark}}{2026.11 - 2026.12}
-\paperentry{RoboQuiz 1.0: Towards General Physical Agents \paperlink{https://arxiv.org/abs/2612.25717}{arXiv} \paperlink{https://roboquiz.github.io}{project}}{arXiv 2026\metasep \textbf{Co-first author}}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item Evaluates vision-language agents, action-conditioned world models, robot policies, and combined systems on shared tasks. Four tracks cover embodied agency, physical foresight, simulation deployment, and real-world deployment.
-    \item An agentic evaluator revises the interface after each round. The final interface improves completion for all three executors on held-out tasks.
+
+\section*{\briefcaseicon\hspace{0.38em}Research and Work Experience}
+\entry{EvoPhys AI}{AI Intern}{2026.11 - Present}
+\begin{itemize}[leftmargin=1.3em, nosep, itemsep=2pt]
+    \item \textbf{PhyStory}, an open-source 5B egocentric world model. Core contributor to data, pre-training, and post-training [2]
+    \item The model keeps up to 17 minutes of history in context, so it remembers what the hands have changed
+    \item Scores 73.8 on LotusTea-Bench, 19 points above Seedance 2.0; the 3-step version runs faster than real time at 480p
+    \item \textbf{LotusTea-Bench} tests whether world models remember what hands changed, in 53 task categories [4]
 \end{itemize}
-\par\vspace{12pt}
-\projectheading{Computational pathology\projecttopic{Key-instance learning and image compression}}{2025.3 - Present}
-\paperentry{CKMIL: Cascaded Key-Instance Attention Multiple Instance Learning for Histopathology Whole Slide Image Analysis \paperlink{https://haoceanlab.cn/pdfs/ckmil-aaai-26.pdf}{pdf}}{Preprint\metasep \textbf{First author}\metasep Advisors: Prof. Liang-Jian Deng, UESTC; Asst. Prof. Hao Chen, HKUST}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item \textbf{Problem and method: }Diagnostic evidence sits in a few patches, and global interaction dilutes it. Key instances guide efficient dependency modeling, with leading results on cancer subtyping and survival prediction on BRACS and TCGA.
-    \item \textbf{Contribution: }Project lead, from data processing and method design to experiments and writing.
+\par\vspace{8pt}
+\entry{TabbyML}{Software Engineer Intern, remote}{2026.12 - Present}
+\par\vspace{8pt}
+\entry{HMI Lab, Peking University}{Research Intern with Prof. Shanghang Zhang}{2026.4 - Present}
+\begin{itemize}[leftmargin=1.3em, nosep, itemsep=2pt]
+    \item \textbf{ReMAP}. Multimodal models look at the image less as they reason longer. We add global and local latent visual memories and train the model with RL to decide when to look back [1]
+    \item Beats prior visual-memory methods on all four multi-image benchmarks, by 8.38 points on MuirBench and 14.84 on MIMIC, with 51.0--76.8\% fewer visual tokens
+    \item \textbf{RoboQuiz} evaluates agents, world models, and robot policies on shared tasks, from simulation to real robots [3]
 \end{itemize}
-\par\vspace{7pt}
-\paperentry{From Full-Bag Diagnosis to Budgeted Patch Selection: Role-Decoupled Benchmarking and Adaptation of Pathology Foundation Models in Whole-Slide Imaging}{In preparation\metasep \textbf{First author}\metasep Advisors: Prof. Liang-Jian Deng; Asst. Prof. Hao Chen}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item How much of a gigapixel slide does diagnosis need? Some morphological tasks do not depend on image reconstruction, because slides are highly redundant and foundation models are robust.
-    \item Splits pathology foundation models into patch selectors and patch readers, builds a role-decoupled benchmark, and proposes adaptations.
+\par\vspace{8pt}
+\entry{UESTC}{Undergraduate Researcher with Prof. Liang-Jian Deng}{2025.3 - Present}
+\begin{itemize}[leftmargin=1.3em, nosep, itemsep=2pt]
+    \item \textbf{CKMIL}. Diagnostic evidence hides in a few patches and is easily diluted. Key patches guide the modeling, with leading results on cancer subtyping and survival prediction. Led the work from idea to paper [5]
+    \item \textbf{Pathology image compression}. How much of a gigapixel slide does a diagnosis need? We test foundation models separately as patch selectors and patch readers. First author, in preparation
 \end{itemize}
-\par\vspace{12pt}
-\projectheading{Multimodal safety\projecttopic{Typographic and visual jailbreaks}}{2025.9 - 2025.12}
-\paperentry{Persuasion in Scene: A Multi-Agent Typographic Jailbreak Crew against Large Vision-Language Models \paperlink{https://haoceanlab.cn/pdfs/persuasion-in-scene-cvpr-2026.pdf}{pdf}}{Preprint\metasep \textbf{Co-first author}}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item Cooperating agents build scenario-grounded typographic prompts that raise cross-modal attack success. Core role in ideation, method design, experiments, and writing.
+\par\vspace{8pt}
+\entry{Multimodal Safety}{Collaborative research}{2025.9 - 2025.12}
+\begin{itemize}[leftmargin=1.3em, nosep, itemsep=2pt]
+    \item Built scenario-grounded typographic jailbreaks with cooperating agents, from idea to paper [6]
+    \item Ran the SafeBench adaptation and evaluation for StructAttack, accepted to CVPR 2026 [7]
 \end{itemize}
-\par\vspace{7pt}
-\paperentry{Models as Lego Builders: Assembling Malice from Benign Blocks via Semantic Blueprints \paperlink{https://arxiv.org/abs/2603.07590}{arXiv}}{\textbf{CVPR 2026}\metasep Contributor}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item Once a harmful query is split into locally benign semantic slots, the model's own compositional reasoning reassembles the intent, which enables a single-query, optimization-free black-box attack. Ran the SafeBench adaptation and evaluation.
-\end{itemize}
+\par\vspace{8pt}
+
+\section*{\awardicon\hspace{0.38em}Honors and Awards}
+\noindent Meritorious Winner, Mathematical Contest in Modeling (MCM/ICM)\hfill 2026\par\vspace{3pt}
+\noindent First Prize, UESTC (iFLYTEK Cup) 1st AI Agent Creativity Competition\hfill 2026\par\vspace{3pt}
+\noindent First-Class Outstanding Student Scholarship, UESTC\hfill 2025, 2026\par\vspace{3pt}
 
 \section*{\skillsicon\hspace{0.38em}Skills}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item \textbf{Tools: }Python, PyTorch, Linux, Git, LaTeX, Codex, Claude Code
-    \item \textbf{Models: }Transformer, Mamba; post-training, test-time training, and evaluation of multimodal LLMs; data, training, and evaluation of video world models
-\end{itemize}
-
-\section*{\awardicon\hspace{0.38em}Honors \& Awards}
-\begin{itemize}[leftmargin=1.3em, nosep, itemsep=3pt, topsep=2pt]
-    \item Mathematical Contest in Modeling, MCM/ICM \quad Meritorious Winner \hfill \textbf{2026}
-    \item UESTC (iFLYTEK Cup) 1st AI Agent Creativity Competition \quad First Prize \hfill \textbf{2026}
-    \item UESTC Outstanding Student Scholarship \quad First Class \hfill \textbf{2025, 2026}
-\end{itemize}
+\noindent Python, PyTorch, Linux, Git, LaTeX, Codex, Claude Code\par\vspace{3pt}
+\noindent Post-training, test-time training, and evaluation of multimodal LLMs; training of video world models\par
 
 \end{document}
