@@ -12,7 +12,7 @@
 
 % ========== Compact line spacing ==========
 % 英文版行距略小于中文版（1.12）：拉丁字母不需要中文那样的行间留白，且英文表述更长
-\linespread{1.08}
+\linespread{1.05}
 
 % Never hyphenate method / benchmark names (e.g. CK-MIL, Struc-tAttack)
 \hyphenation{CKMIL StructAttack ReMAP MuirBench SafeBench Selector Consumer}
@@ -81,21 +81,25 @@
 \pgfdeclarehorizontalshading{projectfade}{100bp}{%
     color(0bp)=(uestcblue); color(25bp)=(uestcblue!80); color(65bp)=(uestcblue!25); color(100bp)=(white)}
 \newcommand{\projectseparator}{%
-    \par\vspace{2.5pt}\nointerlineskip
+    \par\vspace{4.5pt}\nointerlineskip
     \hbox{\tikz\shade[shading=projectfade] (0,0) rectangle (\linewidth,1pt);}%
     \nointerlineskip\vspace{1.5pt}%
 }
 
-% ---------- Research entry: heading line, then paper title ----------
-\newcommand{\researchentry}[3]{%
-    \projectheading{#1}{#2}
-    \noindent{\color{uestcblue}\textbf{#3}}\\[3pt]
-}
-
-% ---------- Paper entry: status and authorship on the second line ----------
-\newcommand{\paperentry}[4]{%
+% ---------- 论文条目：标题一行，下一行依次是发表状态、作者身份、导师 ----------
+\newcommand{\metasep}{\hspace{0.5em}{\color{black!35}|}\hspace{0.5em}}
+\newcommand{\paperentry}[2]{%
     \noindent{\color{uestcblue}\textbf{#1}}\par
-    \noindent{\color{uestcblue}\textbf{#2}}\hfill\mbox{#3\quad\textbf{#4}}\par\vspace{3pt}
+    \noindent #2\par\vspace{0.5pt}
+}
+\newcommand{\paperlink}[2]{{\normalfont\href{#1}{[#2]}}}
+
+\newcommand{\briefcaseicon}{%
+    \tikz[baseline=-0.25em,x=0.94em,y=0.94em,line width=0.07em,line cap=round,line join=round]{%
+        \draw[uestcblue] (0.04,0.20) rectangle (0.96,-0.40);
+        \draw[uestcblue] (0.34,0.20)--(0.34,0.38)--(0.66,0.38)--(0.66,0.20);
+        \draw[uestcblue] (0.04,-0.06)--(0.96,-0.06);
+    }%
 }
 
 \begin{document}
@@ -103,11 +107,11 @@
 
 % ==================== Header ====================
 \noindent
-\begin{minipage}[c][2.2cm][c]{0.295\textwidth}
+\begin{minipage}[c][2.5cm][c]{0.295\textwidth}
     \raggedright
     \includegraphics[width=5.0cm]{assets/uestc-horizontal-logo.png}
 \end{minipage}%
-\begin{minipage}[c][2.2cm][c]{0.515\textwidth}
+\begin{minipage}[c][2.5cm][c]{0.515\textwidth}
     \centering
     \textbf{\huge Hao Jiang} \\[4pt]
     \fontsize{9pt}{11pt}\selectfont
@@ -118,68 +122,60 @@
     \quad | \quad
     \mbox{\textbf{Homepage: }\href{https://haohaha-11.github.io/}{haohaha-11.github.io}}
 \end{minipage}%
-\begin{minipage}[c][2.2cm][c]{0.18\textwidth}
+\begin{minipage}[c][2.5cm][c]{0.19\textwidth}
     \raggedleft
-    \includegraphics[height=2.2cm]{assets/portrait-user.jpg}
+    \includegraphics[height=2.5cm]{assets/portrait-avatar.jpg}
 \end{minipage}
 \vspace{2pt}
 
-% ==================== Education ====================
 \section*{\educationicon\hspace{0.38em}Education}
-\noindent
-\textbf{University of Electronic Science and Technology of China (UESTC)} \hfill \textbf{2024.9 - 2028.6} \\
-\textbf{Yingcai Honors College} \quad \textbf{Major: }Fundamental Science of Mathematics \& Physics (Elite Talent Class) \quad \textbf{Focus: }AI \\
-\textbf{GPA: 3.96/4.0 \quad Weighted Average: 91.55 \quad Rank: 2/24 \quad CET-4: 581 \quad CET-6: 561} \\
-\textbf{Core Courses: }Advanced Calculus, Advanced Algebra and Geometry, University Physics, Probability and Mathematical Statistics, Data Structures, Advanced Programming Language Design, Machine Learning, etc.
+\noindent\textbf{University of Electronic Science and Technology of China, Yingcai Honors College} \hfill \textbf{2024.9 - 2028.6} \\
+B.Sc. in Math and Physics (AI) \hfill \textbf{GPA 3.96/4.0 \quad Average 91.55 \quad Rank 2/24 \quad CET-4 581 \quad CET-6 561}
 
-% ==================== Research Experience ====================
-\section*{\researchicon\hspace{0.38em}Research Experience}
+\section*{\briefcaseicon\hspace{0.38em}Experience}
+\noindent\textbf{EvoPhys AI} \quad AI Intern, building the egocentric world model PhyStory \hfill \textbf{2026.11 - Present} \\
+\textbf{TabbyML} \quad Software Engineer Intern, remote \hfill \textbf{2026.12 - Present} \\
+\textbf{HMI Lab, Peking University} \quad Research Intern with Asst. Prof. Shanghang Zhang \hfill \textbf{2026.4 - Present}
 
-\projectheading{MLLM reasoning and post-training\projecttopic{Thinking with latent visual memory}}{2026.4 - 2026.10}
-\paperentry{ReMAP: Restoring the Perceptual Cycle with Reasoning-Time Latent Visual Memory {\normalfont\href{https://arxiv.org/abs/2610.05097}{[arXiv]}}}{{\normalfont\color{black}\textbf{Advisor: }Asst. Prof. Shanghang Zhang, School of Computer Science, PKU}}{Submitted to ICLR 2027}{First Author}
+\section*{\researchicon\hspace{0.38em}Research}
+\noindent I study \textbf{memory}: how a model selects, compresses, and later uses what matters. I believe that compression is intelligence.\par\vspace{3pt}
+\projectheading{Multimodal reasoning and post-training\projecttopic{Latent visual memory}}{2026.4 - 2026.10}
+\paperentry{ReMAP: Restoring the Perceptual Cycle with Reasoning-Time Latent Visual Memory \paperlink{https://arxiv.org/abs/2610.05097}{arXiv}}{\textbf{ICLR 2027 Poster}\metasep \textbf{Co-first author}}
 \begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item \textbf{Finding: }Grounding fades as MLLMs reason longer. Analyzing visual memory (curation, organization, access): local evidence needs global context, compact latents balance accuracy and cost, access utility depends on reasoning state.
-    \item \textbf{Method \& results: }ReMAP couples a question-conditioned Global memory and a state-driven Local memory (both compact latent tokens) with an RL policy deciding when to invoke which. Beats prior visual-memory methods on all four multi-image benchmarks (+8.38/+14.84 on MuirBench/MIMIC) and cuts visual tokens by 51.0--76.8\%.
+    \item \textbf{Finding: }As MLLMs reason longer, attention to the image fades. When to look back depends on the reasoning state.
+    \item \textbf{Method and results: }Question-guided Global and state-driven Local memories enter reasoning as compact latent tokens, with an access policy trained by RL. ReMAP beats prior visual-memory methods on all four multi-image benchmarks, by 8.38 points on MuirBench and 14.84 on MIMIC, with 51.0--76.8\% fewer visual tokens.
 \end{itemize}
 \projectseparator
-\projectheading{MLLM safety}{2025.9 - 2025.12}
-\paperentry{Persuasion in Scene: A Multi-Agent Typographic Jailbreak Crew against Large Vision-Language Models}{{\normalfont\href{https://haoceanlab.cn/pdfs/persuasion-in-scene-cvpr-2026.pdf}{[pdf]}}}{Submitted to CVPR 2026}{Co-First Author}
-\paperentry{Models as Lego Builders: Assembling Malice from Benign Blocks via Semantic Blueprints}{{\normalfont\href{https://arxiv.org/pdf/2603.07590}{[pdf]}}}{Accepted by CVPR 2026}{Contributor}
-\begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item PIS builds scenario-grounded typographic prompts with cooperating agents; StructAttack shows that once a harmful query is split into locally benign semantic slots, the model's own compositional reasoning reassembles the malicious intent, enabling a single-query, optimization-free black-box attack. Both lead in attack success rate.
-    \item \textbf{Contribution: }PIS co-first author (ideation through writing); StructAttack contributor (SafeBench evaluation).
-\end{itemize}
+\projectheading{World models\projecttopic{Minute-scale memory and real-time interaction}}{2026.11 - Present}
+\paperentry{PhyStory: Persistent Chronological Memory and Real-Time Egocentric World Modeling \paperlink{https://evophys.com/research/phystory/PhyStory.pdf}{pdf} \paperlink{https://github.com/EvoPhys-AI/PhyStory}{code}}{Technical Report 2026\metasep \textbf{Core contributor}\metasep Data, pre-training, and post-training}
+\noindent An open-source 5B egocentric world model that keeps up to 17 minutes of history in context. It scores 73.8 on \mbox{LotusTea-Bench}, 19 points above Seedance 2.0. Its 3-step version runs faster than real time at 480p.\par\vspace{2pt}
+\paperentry{LotusTea-Bench: Benchmarking Interaction-Induced State Memory in Video World Models \paperlink{https://arxiv.org/abs/2612.28941}{arXiv}}{arXiv 2026\metasep Co-author\metasep Tests memory of what hands changed, 1,947 instances in 53 task categories}
 \projectseparator
-\researchentry{AI for pathology\projecttopic{Multiple instance learning}}{2025.3 - 2025.8}{CKMIL: Cascaded Key-Instance Attention Multiple Instance Learning for Histopathology Whole Slide Image Analysis {\normalfont\href{https://haoceanlab.cn/pdfs/ckmil-aaai-26.pdf}{[pdf]}}{\normalfont\color{black}\hfill\mbox{Submitted to AAAI 2026\quad\textbf{First Author}}}}
-\textbf{Advisors: }Prof. Liang-Jian Deng, School of Mathematical Sciences, UESTC \qquad Asst. Prof. Hao Chen, HKUST
-\begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item \textbf{Problem \& method: }Diagnostic evidence in a whole slide image (WSI) sits in a few patches, and global interaction dilutes it. Proposed CKMIL, a cascaded key-instance attention framework in which key instances guide efficient dependency modeling; leading results on multi-cohort cancer subtyping and survival prediction (BRACS, TCGA).
-    \item \textbf{Contribution: }Project lead; drove data processing, method design, experiments, and paper writing.
-\end{itemize}
+\projectheading{Physical agents\projecttopic{General benchmark}}{2026.11 - 2026.12}
+\noindent{\color{uestcblue}\textbf{RoboQuiz 1.0: Towards General Physical Agents \paperlink{https://arxiv.org/abs/2612.25717}{arXiv} \paperlink{https://roboquiz.github.io}{project}}}\hfill\mbox{arXiv 2026\metasep \textbf{Co-first author}}\par\vspace{0.5pt}
+\noindent Evaluates vision-language agents, action-conditioned world models, robot policies, and combined systems on shared tasks. An agentic evaluator revises the interface, which improves completion on held-out tasks.\par\vspace{2pt}
 \projectseparator
-\projectheading{AI for medicine\projecttopic{Pathology image compression}}{2025.12 - Present}
-\paperentry{From Full-Bag Diagnosis to Budgeted Patch Selection: Role-Decoupled Benchmarking and Adaptation of}{Pathology Foundation Models in Whole-Slide Imaging}{Target: IEEE TMI 2027}{First Author}
-\noindent\textbf{Advisors: }Prof. Liang-Jian Deng, School of Mathematical Sciences, UESTC \qquad Asst. Prof. Hao Chen, HKUST
-\begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item \textbf{Finding \& method: }How much of a gigapixel slide does diagnosis need? From pathology image compression, found some morphological tasks need no image reconstruction, owing to image redundancy and foundation model (FM) robustness. Split FMs into Selector and Consumer roles, built a role-decoupled benchmark, and proposed adaptations.
-\end{itemize}
+\projectheading{Computational pathology\projecttopic{Key-instance learning and image compression}}{2025.3 - Present}
+\paperentry{CKMIL: Cascaded Key-Instance Attention MIL for Histopathology Whole Slide Image Analysis \paperlink{https://haoceanlab.cn/pdfs/ckmil-aaai-26.pdf}{pdf}}{Preprint\metasep \textbf{First author}\metasep Advisors: Prof. Liang-Jian Deng, UESTC; Asst. Prof. Hao Chen, HKUST}
+\noindent Diagnostic evidence sits in a few patches, and global interaction dilutes it. CKMIL lets key instances guide dependency modeling and leads on cancer subtyping and survival prediction. Led the project from idea to writing.\par\vspace{2pt}
+\noindent{\color{uestcblue}\textbf{From Full-Bag Diagnosis to Budgeted Patch Selection: Role-Decoupled Benchmarking and Adaptation of Pathology Foundation Models in Whole-Slide Imaging}}\hfill\mbox{In preparation\metasep \textbf{First author}}\par\vspace{0.5pt}
+\noindent Benchmarks and adapts pathology foundation models in two separate roles, selecting patches and reading them.\par\vspace{2pt}
 \projectseparator
-\noindent\textbf{Current direction: }After the latent visual memory project, joined the memory world model and spatial memory projects to learn world models and AI infrastructure, while continuing to reflect on ``compression is intelligence.''
+\projectheading{Multimodal safety\projecttopic{Typographic and visual jailbreaks}}{2025.9 - 2025.12}
+\paperentry{Persuasion in Scene: A Multi-Agent Typographic Jailbreak Crew against Large Vision-Language Models}{Preprint\metasep \textbf{Co-first author}\metasep Ideation, method design, experiments, and writing\metasep \paperlink{https://haoceanlab.cn/pdfs/persuasion-in-scene-cvpr-2026.pdf}{pdf}}
+\paperentry{Models as Lego Builders: Assembling Malice from Benign Blocks via Semantic Blueprints \paperlink{https://arxiv.org/abs/2603.07590}{arXiv}}{\textbf{CVPR 2026}\metasep Contributor\metasep SafeBench adaptation and evaluation}
 
-% ==================== Skills ====================
 \section*{\skillsicon\hspace{0.38em}Skills}
 \begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item \textbf{Tools: }Python, PyTorch, Linux, Git, LaTeX, Codex, Claude Code; idea validation, experiments, writing.
-    \item \textbf{Deep Learning: }Transformer, Mamba; test-time training, post-training, and evaluation of multimodal LLMs.
+    \item \textbf{Tools: }Python, PyTorch, Linux, Git, LaTeX, Codex, Claude Code
+    \item \textbf{Models: }Transformer, Mamba; training and evaluation of multimodal LLMs and video world models
 \end{itemize}
 
-% ==================== Honors & Awards ====================
 \section*{\awardicon\hspace{0.38em}Honors \& Awards}
 \begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item UESTC Outstanding Student Scholarship \quad First Class \hfill \textbf{2025}
-    \item UESTC Outstanding Student Scholarship \quad First Class \hfill \textbf{2026}
-    \item Mathematical Contest in Modeling (MCM/ICM) \quad Meritorious Winner \hfill \textbf{2026}
+    \item Mathematical Contest in Modeling, MCM/ICM \quad Meritorious Winner \hfill \textbf{2026}
     \item UESTC (iFLYTEK Cup) 1st AI Agent Creativity Competition \quad First Prize \hfill \textbf{2026}
+    \item UESTC Outstanding Student Scholarship \quad First Class \hfill \textbf{2025, 2026}
 \end{itemize}
 
 \end{document}

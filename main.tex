@@ -1,7 +1,10 @@
 \documentclass[10pt,a4paper]{extarticle}
 
 % 引入中文支持及常用宏包
-\usepackage[UTF8]{ctex}
+% 中文字体按文件路径取 macOS 自带的宋体，避开很慢的系统字体扫描。
+% 在 Windows 上编译时，把下面两行换成 \usepackage[UTF8]{ctex}
+\usepackage[UTF8,fontset=none]{ctex}
+\setCJKmainfont{Songti.ttc}[Path=/System/Library/Fonts/Supplemental/,FontIndex=6,BoldFont=Songti.ttc,BoldFeatures={FontIndex=1}]
 \usepackage[left=1.2cm, right=1.2cm, top=0.8cm, bottom=0.8cm]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -11,7 +14,7 @@
 \usepackage{tikz}
 
 % ========== 紧凑行距：在保持 10pt 可读性的同时容纳四段科研经历 ==========
-\linespread{1.12}
+\linespread{1.065}
 
 % 禁止英文单词断字（避免 CK-MIL、Struc-tAttack 这类拆分）
 \hyphenpenalty=10000
@@ -102,21 +105,25 @@
 \pgfdeclarehorizontalshading{projectfade}{100bp}{%
     color(0bp)=(uestcblue); color(25bp)=(uestcblue!80); color(65bp)=(uestcblue!25); color(100bp)=(white)}
 \newcommand{\projectseparator}{%
-    \par\vspace{2.5pt}\nointerlineskip
+    \par\vspace{4.5pt}\nointerlineskip
     \hbox{\tikz\shade[shading=projectfade] (0,0) rectangle (\linewidth,1pt);}%
     \nointerlineskip\vspace{1.5pt}%
 }
 
-% ---------- 科研经历条目宏：方向与时间一行，论文标题独占一行 ----------
-\newcommand{\researchentry}[3]{%
-    \projectheading{#1}{#2}
-    \noindent{\color{uestcblue}\textbf{#3}}\\[3pt]
-}
-
-% ---------- 同一科研经历下的多篇长标题论文：第二行右侧放状态与作者身份 ----------
-\newcommand{\paperentry}[4]{%
+% ---------- 论文条目：标题一行，下一行依次是发表状态、作者身份、导师 ----------
+\newcommand{\metasep}{\hspace{0.5em}{\color{black!35}|}\hspace{0.5em}}
+\newcommand{\paperentry}[2]{%
     \noindent{\color{uestcblue}\textbf{#1}}\par
-    \noindent{\color{uestcblue}\textbf{#2}}\hfill\mbox{#3\quad\textbf{#4}}\par\vspace{3pt}
+    \noindent #2\par\vspace{0.5pt}
+}
+\newcommand{\paperlink}[2]{{\normalfont\href{#1}{[#2]}}}
+
+\newcommand{\briefcaseicon}{%
+    \tikz[baseline=-0.25em,x=0.94em,y=0.94em,line width=0.07em,line cap=round,line join=round]{%
+        \draw[uestcblue] (0.04,0.20) rectangle (0.96,-0.40);
+        \draw[uestcblue] (0.34,0.20)--(0.34,0.38)--(0.66,0.38)--(0.66,0.20);
+        \draw[uestcblue] (0.04,-0.06)--(0.96,-0.06);
+    }%
 }
 
 \begin{document}
@@ -124,11 +131,11 @@
 
 % ==================== 头部联系方式 ====================
 \noindent
-\begin{minipage}[c][2.2cm][c]{0.295\textwidth}
+\begin{minipage}[c][2.5cm][c]{0.295\textwidth}
     \raggedright
     \includegraphics[width=5.0cm]{assets/uestc-horizontal-logo.png}
 \end{minipage}%
-\begin{minipage}[c][2.2cm][c]{0.515\textwidth}
+\begin{minipage}[c][2.5cm][c]{0.515\textwidth}
     \centering
     \textbf{\huge 江浩} \\[4pt]
     \fontsize{10pt}{12pt}\selectfont
@@ -139,67 +146,60 @@
     \quad | \quad
     \textbf{个人主页：}\href{https://haohaha-11.github.io/}{haohaha-11.github.io}
 \end{minipage}%
-\begin{minipage}[c][2.2cm][c]{0.18\textwidth}
+\begin{minipage}[c][2.5cm][c]{0.19\textwidth}
     \raggedleft
-    \includegraphics[height=2.2cm]{assets/portrait-user.jpg}
+    \includegraphics[height=2.5cm]{assets/portrait-avatar.jpg}
 \end{minipage}
-\vspace{2pt}
+\vspace{-5pt}
 
-% ==================== 教育背景 ====================
 \section*{\educationicon\hspace{0.38em}教育背景}
-\noindent
-\textbf{电子科技大学 \quad 英才实验学院（荣誉学院）} \hfill \textbf{2024.9 - 2028.6} \\
-\textbf{专业：}数理基础科学（“成电英才计划”拔尖创新人才实验班）\quad \textbf{方向：}人工智能 \\ \quad \textbf{GPA: 3.96/4.0 \quad 加权均分：91.55 \quad 专业排名：2/24 \quad CET-4: 581 \quad CET-6: 561} \\
-\textbf{核心课程：}高等微积分、高等代数与几何、大学物理、概率论与数理统计、数据结构、高级程序语言设计、机器学习等。
+\noindent\textbf{电子科技大学 \quad 英才实验学院（荣誉学院）} \quad 数理基础科学，人工智能方向 \hfill \textbf{2024.9 - 2028.6} \\
+\textbf{GPA 3.96/4.0 \quad 加权均分 91.55 \quad 专业排名 2/24 \quad CET-4 581 \quad CET-6 561}
 
-% ==================== 科研经历 ====================
+\section*{\briefcaseicon\hspace{0.38em}实习经历}
+\noindent\textbf{宇万智能 EvoPhys AI} \quad AI 实习生，参与第一视角世界模型 PhyStory 的研发 \hfill \textbf{2026.11 - 至今} \\
+\textbf{TabbyML} \quad 软件工程师实习生，远程 \hfill \textbf{2026.12 - 至今} \\
+\textbf{北京大学计算机学院 HMI Lab} \quad 科研实习生，指导教师仉尚航助理教授 \hfill \textbf{2026.4 - 至今}
+
 \section*{\researchicon\hspace{0.38em}科研经历}
+\noindent 我研究智能系统的\textbf{记忆}：模型怎么选出要紧的信息，压缩下来，再在需要时用起来。我相信“压缩即智能”。\par\vspace{3pt}
+\projectheading{多模态推理与后训练\projecttopic{推理时的 latent 视觉记忆}}{2026.4 - 2026.10}
+\paperentry{ReMAP: Restoring the Perceptual Cycle with Reasoning-Time Latent Visual Memory \paperlink{https://arxiv.org/abs/2610.05097}{arXiv}}{\textbf{ICLR 2027 Poster}\metasep \textbf{共同第一作者}}
+\begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
+    \item \textbf{发现：}推理链越长，模型对初始图像的注意力越弱。局部证据要靠全局上下文才读得懂，何时回看取决于推理状态。
+    \item \textbf{方法与结果：}Global 记忆由问题引导，Local 记忆由推理状态触发，用强化学习训练访问策略。4 个多图基准均超过已有视觉记忆方法，MuirBench 和 MIMIC 分别高 8.38 和 14.84 个百分点，视觉 token 减少 51.0--76.8\%。
+\end{itemize}
+\projectseparator
+\projectheading{世界模型\projecttopic{分钟级记忆与实时交互}}{2026.11 - 至今}
+\paperentry{PhyStory: Persistent Chronological Memory and Real-Time Egocentric World Modeling \paperlink{https://evophys.com/research/phystory/PhyStory.pdf}{pdf} \paperlink{https://github.com/EvoPhys-AI/PhyStory}{code}}{技术报告 2026\metasep \textbf{核心贡献者}\metasep 参与数据、预训练和后训练}
+\noindent 5B 开源第一视角世界模型，由头部和手部位姿驱动。完整历史按时间留在上下文里，每段生成最多参考此前 2048 帧，约 17 分钟。LotusTea-Bench 记忆得分 73.8，比 Seedance 2.0 高 19 分；3 步蒸馏版在 480p 下快于实时。\par\vspace{2pt}
+\paperentry{LotusTea-Bench: Benchmarking Interaction-Induced State Memory in Video World Models \paperlink{https://arxiv.org/abs/2612.28941}{arXiv}}{arXiv 2026\metasep 合作作者\metasep 考察视频世界模型能否记住手改变过的物体状态，53 类任务、1947 个样本}
+\projectseparator
+\projectheading{物理智能体\projecttopic{通用评测基准}}{2026.11 - 2026.12}
+\noindent{\color{uestcblue}\textbf{RoboQuiz 1.0: Towards General Physical Agents \paperlink{https://arxiv.org/abs/2612.25717}{arXiv} \paperlink{https://roboquiz.github.io}{project}}}\hfill\mbox{arXiv 2026\metasep \textbf{共同第一作者}}\par\vspace{0.5pt}
+\noindent 用同一套任务评测视觉语言智能体、动作条件世界模型、机器人策略以及它们组成的系统，并让智能体根据每轮评测结果改进接口。改进后的接口在未参与调优的任务上，让三种执行模型的完成度都有提升。\par\vspace{2pt}
+\projectseparator
+\projectheading{计算病理\projecttopic{关键实例学习与图像压缩}}{2025.3 - 至今}
+\paperentry{CKMIL: Cascaded Key-Instance Attention MIL for Histopathology Whole Slide Image Analysis \paperlink{https://haoceanlab.cn/pdfs/ckmil-aaai-26.pdf}{pdf}}{Preprint\metasep \textbf{第一作者}\metasep 指导教师：电子科技大学邓良剑教授，香港科技大学陈浩助理教授}
+\noindent 诊断证据只集中在少数图块，全局交互会把它稀释。用关键实例引导依赖建模，在 BRACS 与 TCGA 的癌症分型和生存预测上取得领先。负责从构思、实验到写作的全过程。\par\vspace{2pt}
+\noindent{\color{uestcblue}\textbf{From Full-Bag Diagnosis to Budgeted Patch Selection: Role-Decoupled Benchmarking and Adaptation of Pathology Foundation Models in Whole-Slide Imaging}}\hfill\mbox{准备投稿\metasep \textbf{第一作者}}\par\vspace{0.5pt}
+\noindent 诊断一张十亿像素的切片到底要看多少？把病理基础模型拆成选块和读块两种角色，分别评测，并给出适配方案。\par\vspace{2pt}
+\projectseparator
+\projectheading{多模态安全\projecttopic{图文越狱攻击}}{2025.9 - 2025.12}
+\paperentry{Persuasion in Scene: A Multi-Agent Typographic Jailbreak Crew against Large Vision-Language Models}{Preprint\metasep \textbf{共同第一作者}\metasep 参与构思、方法设计、实验与写作\metasep \paperlink{https://haoceanlab.cn/pdfs/persuasion-in-scene-cvpr-2026.pdf}{pdf}}
+\paperentry{Models as Lego Builders: Assembling Malice from Benign Blocks via Semantic Blueprints \paperlink{https://arxiv.org/abs/2603.07590}{arXiv}}{\textbf{CVPR 2026}\metasep 参与者\metasep 负责 SafeBench 上的适配与评测}
 
-\projectheading{MLLM reasoning and post-training\projecttopic{Thinking with latent visual memory}}{2026.4 - 2026.10}
-\paperentry{ReMAP: Restoring the Perceptual Cycle with Reasoning-Time Latent Visual Memory {\normalfont\href{https://arxiv.org/abs/2610.05097}{[arXiv]}}}{{\normalfont\color{black}\textbf{指导教师：}北京大学 \quad 计算机学院 \quad 仉尚航助理教授}}{Submitted to ICLR 2027}{第一作者}
-\begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item \textbf{发现：}推理链越长，MLLM 对初始图像的注意力越弱，grounding 随之减弱。对照分析推理时视觉记忆的构建、组织与访问，发现局部证据需全局上下文才能读懂、紧凑 latent 表示可兼顾精度与开销、访问收益取决于推理状态。
-    \item \textbf{方法与结果：}据此提出 ReMAP：问题条件化的 Global 记忆与推理状态驱动的 Local 记忆均以紧凑 latent token 插入推理序列，并以分支 rollout 强化学习训练访问策略，决定何时调用何种记忆。在全部 4 个多图基准上超越已有视觉记忆方法（MuirBench / MIMIC 超出此前最优 8.38 / 14.84 个百分点），并减少 51.0–76.8\% 的视觉 token。
-\end{itemize}
-\projectseparator
-\projectheading{MLLM safety}{2025.9 - 2025.12}
-\paperentry{Persuasion in Scene: A Multi-Agent Typographic Jailbreak Crew against Large Vision-Language Models}{{\normalfont\href{https://haoceanlab.cn/pdfs/persuasion-in-scene-cvpr-2026.pdf}{[pdf]}}}{Submitted to CVPR 2026}{共同第一作者}
-\paperentry{Models as Lego Builders: Assembling Malice from Benign Blocks via Semantic Blueprints}{{\normalfont\href{https://arxiv.org/pdf/2603.07590}{[pdf]}}}{Accepted by CVPR 2026}{参与者}
-\begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item PIS 以多智能体协同构造场景化的图文排印提示；StructAttack 发现把有害请求拆成局部无害的语义槽后，模型自身的组合推理会把恶意意图重新拼回，据此实现单次、免优化的黑盒攻击；两者攻击成功率均领先。
-    \item \textbf{个人贡献：}作为 PIS 工作共同第一作者，核心参与研究构思、方法设计、实验推进与论文撰写；作为 StructAttack 工作参与者，负责方法在 SafeBench 数据集上的适配与评测实验。
-\end{itemize}
-\projectseparator
-\researchentry{AI for pathology\projecttopic{Multiple instance learning}}{2025.3 - 2025.8}{CKMIL: Cascaded Key-Instance Attention Multiple Instance Learning for Histopathology Whole Slide Image Analysis {\normalfont\href{https://haoceanlab.cn/pdfs/ckmil-aaai-26.pdf}{[pdf]}}{\normalfont\color{black}\hfill\mbox{Submitted to AAAI 2026\quad\textbf{第一作者}}}}
-\textbf{指导教师：}电子科技大学 \quad 数学科学学院 \quad 邓良剑教授 \qquad 香港科技大学 \quad 陈浩助理教授
-\begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item \textbf{问题与方法：}全切片图像中的诊断证据集中在少数图块，全局交互会把这些信号稀释。提出级联关键实例注意力 CKMIL，以关键实例引导高效依赖建模；在 BRACS 与 TCGA 多队列癌症分型和生存预测任务上取得领先性能。
-    \item \textbf{个人贡献：}项目负责人，统筹研究进度，参与数据处理、方法构思、实验与论文撰写，主导项目全流程推进。
-\end{itemize}
-\projectseparator
-\projectheading{AI for medicine\projecttopic{Pathology image compression}}{2025.12 - 至今}
-\paperentry{From Full-Bag Diagnosis to Budgeted Patch Selection: Role-Decoupled Benchmarking and Adaptation of}{Pathology Foundation Models in Whole-Slide Imaging}{Expected Submission to IEEE TMI 2027}{第一作者}
-\noindent\textbf{指导教师：}电子科技大学 \quad 数学科学学院 \quad 邓良剑教授 \qquad 香港科技大学 \quad 陈浩助理教授
-\begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item \textbf{发现与方法：}全切片图像动辄十亿像素，诊断到底需要看多少？从病理图像压缩出发，发现部分形态学任务并不依赖图像重建，源于病理图像的高度冗余与基础模型（FM）的鲁棒性；据此将 FM 的角色拆分为选块（Selector）与读块（Consumer），建立角色解耦的评测基准，分析两种角色下的能力解耦并提出适配修复方案。
-\end{itemize}
-\projectseparator
-\noindent\textbf{近期方向：}完成 latent visual memory 项目后，加入 memory world model 与 spatial memory 项目，进一步学习世界模型与 AI Infra 知识，并持续学习和思考“压缩即智能”这一命题。
-
-% ==================== 专业技能 ====================
 \section*{\skillsicon\hspace{0.38em}专业技能}
 \begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item \textbf{编程与工具:} Python、PyTorch、Linux、Git、LaTeX、Codex、Claude Code；Idea 验证、实验统筹与论文写作能力。
-    \item \textbf{深度学习:} 熟悉 Transformer、Mamba 架构；有 MLLM 测试时训练、后训练与评测经验；数理与学术英语基础扎实。
+    \item \textbf{工具：}Python、PyTorch、Linux、Git、LaTeX、Codex、Claude Code
+    \item \textbf{模型：}Transformer、Mamba；多模态大模型的后训练、测试时训练与评测；视频世界模型的数据、训练与评测
 \end{itemize}
 
-% ==================== 荣誉奖项 ====================
 \section*{\awardicon\hspace{0.38em}荣誉奖项}
 \begin{itemize}[leftmargin=*, nosep, itemsep=2pt]
-    \item 电子科技大学优秀学生奖学金 \quad 一等 \hfill \textbf{2025年}
-    \item 电子科技大学优秀学生奖学金 \quad 一等 \hfill \textbf{2026年}
-    \item 美国大学生数学建模竞赛（MCM/ICM） \quad Meritorious Winner（一等奖） \hfill \textbf{2026年}
-    \item 电子科技大学（讯飞杯）首届智能体创意大赛 \quad 一等奖 \hfill \textbf{2026年}
+    \item 美国大学生数学建模竞赛 MCM/ICM \quad Meritorious Winner，一等奖 \hfill \textbf{2026}
+    \item 电子科技大学（讯飞杯）首届智能体创意大赛 \quad 一等奖 \hfill \textbf{2026}
+    \item 电子科技大学优秀学生奖学金 \quad 一等 \hfill \textbf{2025, 2026}
 \end{itemize}
 
 \end{document}
