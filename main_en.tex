@@ -10,8 +10,7 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 
-% ========== Compact line spacing ==========
-% 英文版行距略小于中文版（1.12）：拉丁字母不需要中文那样的行间留白，且英文表述更长
+% ========== Line spacing ==========
 \linespread{1.18}
 
 % Never hyphenate method / benchmark names (e.g. CK-MIL, Struc-tAttack)
@@ -68,25 +67,6 @@
 \titlespacing{\section}{0pt}{13pt}{7pt}
 
 \setlength{\parskip}{1pt}
-
-% ---------- Project heading: arrow, area, dates ----------
-\newcommand{\projecticon}{%
-    \tikz[baseline=-0.03em,x=0.90em,y=1.30em,line join=round]{%
-        \fill[black!72] (0,0.42)--(0.65,0.21)--(0,0)--(0.15,0.21)--cycle;
-    }%
-}
-\newcommand{\projecttopic}[1]{\hspace{0.55em}{\mdseries\color{black!35}|}\hspace{0.55em}{\mdseries #1}}
-\newcommand{\projectheading}[2]{%
-    \noindent\projecticon\hspace{0.28em}\textbf{#1}\hfill\textbf{#2}\par\vspace{2pt}
-}
-% 左深右浅的渐变分隔线：左端校标蓝，约 1/4 处仍较深，随后逐渐淡出至白色
-\pgfdeclarehorizontalshading{projectfade}{100bp}{%
-    color(0bp)=(uestcblue); color(25bp)=(uestcblue!80); color(65bp)=(uestcblue!25); color(100bp)=(white)}
-\newcommand{\projectseparator}{%
-    \par\vspace{2.5pt}\nointerlineskip
-    \hbox{\tikz\shade[shading=projectfade] (0,0) rectangle (\linewidth,1pt);}%
-    \nointerlineskip\vspace{1.5pt}%
-}
 
 % ---------- 经历条目：机构、身份、时间一行 ----------
 \newcommand{\entry}[3]{\noindent\textbf{#1}\hspace{0.9em}#2\hfill #3\par\vspace{2pt}}

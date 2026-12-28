@@ -13,7 +13,7 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 
-% ========== 紧凑行距：在保持 10pt 可读性的同时容纳四段科研经历 ==========
+% ========== 行距 ==========
 \linespread{1.28}
 
 % 禁止英文单词断字（避免 CK-MIL、Struc-tAttack 这类拆分）
@@ -30,25 +30,6 @@
     linkcolor=uestcblue,
     filecolor=uestcblue,
     urlcolor=uestcblue,
-}
-
-% ========== 投稿中徽章颜色 ==========
-\definecolor{badgebg}{HTML}{FEF3C7}
-\definecolor{badgeborder}{HTML}{F59E0B}
-\definecolor{badgetext}{HTML}{92400E}
-
-% 投稿中徽章命令
-\newcommand{\submission}[1]{%
-    \tikz[baseline=(text.base)]{%
-        \node[
-            fill=badgebg,
-            draw=badgeborder,
-            line width=0.4pt,
-            rounded corners=2pt,
-            inner xsep=4pt,
-            inner ysep=1.2pt,
-        ] (text) {\textbf{\color{badgetext}\small #1}};%
-    }%
 }
 
 % ---------- 一级标题矢量图标（TikZ 路径，放大不失真） ----------
@@ -90,25 +71,6 @@
 
 % 段落间距
 \setlength{\parskip}{1pt}
-
-% ---------- 科研项目方向行：右向矢量箭头、领域与时间 ----------
-\newcommand{\projecticon}{%
-    \tikz[baseline=-0.03em,x=0.90em,y=1.30em,line join=round]{%
-        \fill[black!72] (0,0.42)--(0.65,0.21)--(0,0)--(0.15,0.21)--cycle;
-    }%
-}
-\newcommand{\projecttopic}[1]{\hspace{0.55em}{\mdseries\color{black!35}|}\hspace{0.55em}{\mdseries #1}}
-\newcommand{\projectheading}[2]{%
-    \noindent\projecticon\hspace{0.28em}\textbf{#1}\hfill\textbf{#2}\par\vspace{2pt}
-}
-% 左深右浅的渐变分隔线：左端校标蓝，约 1/4 处仍较深，随后逐渐淡出至白色
-\pgfdeclarehorizontalshading{projectfade}{100bp}{%
-    color(0bp)=(uestcblue); color(25bp)=(uestcblue!80); color(65bp)=(uestcblue!25); color(100bp)=(white)}
-\newcommand{\projectseparator}{%
-    \par\vspace{2.5pt}\nointerlineskip
-    \hbox{\tikz\shade[shading=projectfade] (0,0) rectangle (\linewidth,1pt);}%
-    \nointerlineskip\vspace{1.5pt}%
-}
 
 % ---------- 经历条目：机构、身份、时间一行 ----------
 \newcommand{\entry}[3]{\noindent\textbf{#1}\hspace{0.9em}#2\hfill #3\par\vspace{2pt}}
